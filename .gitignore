@@ -1,0 +1,20 @@
+# Your documents and the database built from them
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/chroma_db/
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets
+.env
+
+# Editor and system files
+.idea/
+.vscode/
+.DS_Store
+_to_delete/

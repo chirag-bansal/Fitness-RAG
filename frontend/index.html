@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitBot — Nutrition & Fitness RAG</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-icon">💪</span>
+        <div>
+          <h1>FitBot</h1>
+          <p class="tagline">Local RAG · your documents · zero API cost</p>
+        </div>
+      </div>
+
+      <div class="status-card" id="status-card">
+        <span class="status-dot" id="status-dot"></span>
+        <span id="status-text">Checking backend...</span>
+      </div>
+
+      <section class="panel">
+        <h2>Settings</h2>
+        <label class="field-label" for="model-select">Model</label>
+        <select id="model-select"></select>
+
+        <label class="field-label" for="k-slider">Chunks retrieved: <span id="k-value">4</span></label>
+        <input type="range" id="k-slider" min="1" max="10" value="4" />
+      </section>
+
+      <section class="panel">
+        <h2>Documents</h2>
+        <div class="dropzone" id="dropzone">
+          <p><strong>Drop files here</strong> or click to browse</p>
+          <p class="dropzone-hint">.pdf · .docx · .txt · .md</p>
+          <input type="file" id="file-input" multiple accept=".pdf,.docx,.txt,.md" hidden />
+        </div>
+        <div id="upload-status"></div>
+        <ul class="doc-list" id="doc-list"></ul>
+      </section>
+    </aside>
+
+    <main class="chat">
+      <div class="chat-messages" id="chat-messages">
+        <div class="empty-state" id="empty-state">
+          <p>Upload some nutrition/exercise documents on the left, then ask a question.</p>
+          <p class="empty-example">e.g. "How much protein do I need to build muscle?"</p>
+        </div>
+      </div>
+
+      <form class="chat-input-row" id="chat-form">
+        <input
+          type="text"
+          id="chat-input"
+          placeholder="Ask about nutrition, training, recovery..."
+          autocomplete="off"
+        />
+        <button type="submit" id="send-btn">Send</button>
+      </form>
+    </main>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
